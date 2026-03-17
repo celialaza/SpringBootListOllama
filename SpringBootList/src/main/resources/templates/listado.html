@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Productos</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .auth-section { background: #f4f4f4; padding: 10px; border-radius: 5px; margin-top: 20px; }
+        .admin-section { border: 1px dashed red; padding: 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>Listado de productos</h1>
+
+<ul>
+    <li th:each="item : ${lista}" th:text="${item}">Producto de ejemplo</li>
+</ul>
+
+<div class="auth-section">
+    <div sec:authorize="!isAuthenticated()">
+        <p>No has iniciado sesión.</p>
+        <a th:href="@{/login}">👉 Iniciar Sesión</a>
+    </div>
+
+    <div sec:authorize="isAuthenticated()">
+        <p>Conectado como: <strong sec:authentication="name">Usuario</strong></p>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Cerrar Sesión</button>
+        </form>
+    </div>
+</div>
+
+<div sec:authorize="hasRole('ADMIN')" class="admin-section">
+    <h3>Panel de Administración</h3>
+    <p>Tienes permisos para gestionar el catálogo:</p>
+    <a th:href="@{/crear}">+ Añadir nuevo producto</a>
+</div>
+
+</body>
+</html>
